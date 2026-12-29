@@ -233,7 +233,7 @@ function renderStyle(s, sc){
       <div><div class="kicker">See it in a real home</div><h3 style="margin-top:4px">${esc(s.name)}, room by room</h3></div>
       <div class="tabs" role="tablist" aria-label="Rooms">${Object.entries(ROOMS.LABELS).map(([k,v],n)=>`<button class="tab" role="tab" data-room="${k}" aria-selected="${n===0}">${v}</button>`).join('')}</div>
       <div class="view" id="view">${roomView('living', s)}</div>
-      <p class="note">${PHOTOS[s.id] ? 'Living room: AI-generated render of a sample home based on a real 3-bedroom bungalow (details changed for privacy). Other rooms are illustrations.' : 'Illustrated sample home based on a real 3-bedroom bungalow (details changed for privacy).'} Want your own rooms designed in this style? Ask about the design-my-home service at enidsdigitalhub.</p>
+      <p class="note">${PHOTOS[s.id] ? 'AI-generated renders of a sample home based on a real 3-bedroom bungalow (details changed for privacy).' : 'Illustrated sample home based on a real 3-bedroom bungalow (details changed for privacy).'} Want your own rooms designed in this style? Ask about the design-my-home service at enidsdigitalhub.</p>
     </div>` : ''}
     <div class="card cols">
       <div><h3 style="margin-bottom:10px">Pieces to look for</h3><ul>${s.pieces.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
