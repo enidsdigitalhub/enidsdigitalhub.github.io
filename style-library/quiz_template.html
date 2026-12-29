@@ -97,6 +97,7 @@ ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px}
 .tab:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .view{border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#fff; aspect-ratio:8/5}
 .view svg{display:block; width:100%; height:100%}
+.view img{display:block; width:100%; height:100%; object-fit:cover}
 .note{font-size:13px; color:var(--muted)}
 footer{font-size:12.5px; color:var(--muted); text-align:center}
 [hidden]{display:none !important}
@@ -146,6 +147,8 @@ const DATA = /*__DATA__*/;
 const QUESTIONS = /*__QUESTIONS__*/;
 const W_TAG = /*__WTAG__*/;
 const SCENES = /*__SCENES__*/;
+const PHOTOS = /*__PHOTOS__*/;
+function roomView(room, s){ const f = PHOTOS[s.id] && PHOTOS[s.id][room]; return f ? `<img src="photos/${f}" alt="${esc(s.name)} ${esc(ROOMS.LABELS[room]).toLowerCase()}" loading="lazy" width="600" height="337">` : ROOMS.draw(room, SCENES[s.id]); }
 /*__ROOMS_JS__*/
 
 const AXES = DATA.axes, ALL = DATA.styles;
@@ -229,8 +232,8 @@ function renderStyle(s, sc){
     ${SCENES[s.id] ? `<div class="card home">
       <div><div class="kicker">See it in a real home</div><h3 style="margin-top:4px">${esc(s.name)}, room by room</h3></div>
       <div class="tabs" role="tablist" aria-label="Rooms">${Object.entries(ROOMS.LABELS).map(([k,v],n)=>`<button class="tab" role="tab" data-room="${k}" aria-selected="${n===0}">${v}</button>`).join('')}</div>
-      <div class="view" id="view">${ROOMS.draw('living', SCENES[s.id])}</div>
-      <p class="note">Illustrated sample home based on a real 3-bedroom bungalow (details changed for privacy). Want your own rooms designed in this style? Ask about the design-my-home service at enidsdigitalhub.</p>
+      <div class="view" id="view">${roomView('living', s)}</div>
+      <p class="note">${PHOTOS[s.id] ? 'Living room: AI-generated render of a sample home based on a real 3-bedroom bungalow (details changed for privacy). Other rooms are illustrations.' : 'Illustrated sample home based on a real 3-bedroom bungalow (details changed for privacy).'} Want your own rooms designed in this style? Ask about the design-my-home service at enidsdigitalhub.</p>
     </div>` : ''}
     <div class="card cols">
       <div><h3 style="margin-bottom:10px">Pieces to look for</h3><ul>${s.pieces.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -253,7 +256,7 @@ function renderStyle(s, sc){
     </div>`;
   document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===b));
-    $('view').innerHTML = ROOMS.draw(b.dataset.room, SCENES[s.id]);
+    $('view').innerHTML = roomView(b.dataset.room, s);
   }));
   $('copy').addEventListener('click', async ()=>{
     const txt = s.name + ' palette\n' + s.palette.map(p=>`${p.name}: ${p.hex}`).join('\n');
